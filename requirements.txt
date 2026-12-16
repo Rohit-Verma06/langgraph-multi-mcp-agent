@@ -1,0 +1,8 @@
+mcp[cli]==2.3.0
+fastmcp==4.2.9
+ollama==0.6.5
+python-dotenv
+httpx
+langchain[mcp]==1.6.0
+langchain-ollama
+langgraph
