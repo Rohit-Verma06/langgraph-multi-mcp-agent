@@ -34,7 +34,7 @@ async def get_weather_details(city : str):
             f"Error -> {str(e)}"
         )
     if "error" in data:
-        raise RuntimeError(f"Error -> {data['error'].get('info' , 'Weather API error')}")
+        raise RuntimeError(f"Error -> {data['error'].get('message' , 'Weather API error')}")
     location = data["location"]
     current = data["current"]
     return {
@@ -49,5 +49,49 @@ async def get_weather_details(city : str):
             "last_updated": current["last_updated"]
     }
 
+@mcp.tool()
+async def get_stock_details(company_ticker : str)->dict:
+    """
+    Fetch current stock quote details for a given ticker symbol.
+
+    Args:
+        company_ticker: Stock ticker symbol, e.g. AAPL or MSFT.
+    """
+
+    apikey = os.getenv("FINNHUB_API_KEY")
+    if not apikey:
+        raise RuntimeError("FINNHUB API KEY NOT AVAILABLE")
+
+    url = "https://finnhub.io/api/v1/quote"
+    params = {
+        "symbol" : company_ticker,
+    }
+    headers = {
+        "X-Finnhub-Token" : apikey
+    }
+    try:
+        async with httpx.AsyncClient() as client:
+            response = await client.get(url=url , params = params , headers = headers)
+            response.raise_for_status()
+            data = response.json()
+    except httpx.HTTPStatusError as e:
+        raise RuntimeError(
+            f"Server Error {e.response.status_code} : {str(e)}"
+        )
+    except httpx.RequestError as e:
+        raise RuntimeError(
+            f"Request error : {str(e)}"
+        )
+    return {
+        "Current_price" : data["c"],
+        "Change" : data["d"],
+        "Percentage_change" : data["dp"],
+        "High price of the day" : data["h"],
+        "Low price of the day" : data["l"],
+        "Opening price" : data["o"],
+        "Previous closing price" : data["pc"],
+        "UNIX timestamp" : data["t"]
+    }
+    
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http",host = "127.0.0.1" , port = 8000)
+    mcp.run(transport="streamable-http",host = "127.0.0.1", port = 8000)
