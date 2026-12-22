@@ -8,11 +8,11 @@ project_dir = Path(__file__).resolve().parent
 
 load_dotenv(project_dir / ".env")
 GITHUB_MCP_URL = "https://api.githubcopilot.com/mcp"
-WEATHER_MCP_URL = "http://127.0.0.1:8000/mcp/"
+Local_MCP_URL = "http://127.0.0.1:8000/mcp/"
 
 def get_local_adapter():
     local_server_transport = StreamableHttpTransport(
-        url = WEATHER_MCP_URL
+        url = Local_MCP_URL
     )
     local_client = FastMCPClient(local_server_transport)
     return MCPAdapter(local_client) 
