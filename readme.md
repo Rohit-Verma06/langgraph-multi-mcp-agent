@@ -98,7 +98,7 @@ MCP_tut/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/langgraph-multi-mcp-agent.git
+git clone https://github.com/Rohit-Verma06/langgraph-multi-mcp-agent.git
 
 cd langgraph-multi-mcp-agent
 ```
